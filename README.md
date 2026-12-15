@@ -1,0 +1,2 @@
+# renovate-config-action
+x
