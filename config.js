@@ -7,7 +7,8 @@ module.exports = {
   // No onboarding PRs; this config applies without a repo config file.
   onboarding: false,
   requireConfig: 'optional',
-  extends: ['config:recommended', 'helpers:pinGitHubActionDigests'],
+  // group:all puts every update into a single PR per repository.
+  extends: ['config:recommended', 'helpers:pinGitHubActionDigests', 'group:all'],
   // Ruby (bundler), NuGet, npm and GitHub Actions.
   enabledManagers: ['bundler', 'nuget', 'npm', 'github-actions'],
   prConcurrentLimit: 5,
