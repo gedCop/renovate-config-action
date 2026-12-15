@@ -7,8 +7,24 @@ module.exports = {
   // No onboarding PRs; this config applies without a repo config file.
   onboarding: false,
   requireConfig: 'optional',
-  // group:all puts every update into a single PR per repository.
-  extends: ['config:recommended', 'helpers:pinGitHubActionDigests', 'group:all'],
+  extends: ['config:recommended', 'helpers:pinGitHubActionDigests'],
+  packageRules: [
+    {
+      // One PR for all minor/patch/pin/digest updates.
+      matchUpdateTypes: ['minor', 'patch', 'pin', 'pinDigest', 'digest'],
+      groupName: 'minor and patch updates',
+    },
+    {
+      // Major updates are never grouped: one PR per dependency.
+      matchUpdateTypes: ['major'],
+      addLabels: ['major'],
+    },
+  ],
+  // Security fixes get their own PR, separate from routine updates.
+  vulnerabilityAlerts: {
+    groupName: 'security updates',
+    addLabels: ['security'],
+  },
   // Ruby (bundler), NuGet, npm and GitHub Actions.
   enabledManagers: ['bundler', 'nuget', 'npm', 'github-actions'],
   prConcurrentLimit: 5,
