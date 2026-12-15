@@ -35,5 +35,5 @@ module.exports = {
   enabledManagers: ['bundler', 'nuget', 'npm', 'github-actions'],
   prConcurrentLimit: 5,
   labels: ['dependencies'],
-  semanticCommits: 'disabled',
+  semanticCommits: 'enabled',
 };
