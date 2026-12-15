@@ -7,9 +7,9 @@ module.exports = {
   // No onboarding PRs; this config applies without a repo config file.
   onboarding: false,
   requireConfig: 'optional',
-  extends: ['config:recommended'],
-  // Ruby (bundler), NuGet and npm.
-  enabledManagers: ['bundler', 'nuget', 'npm'],
+  extends: ['config:recommended', 'helpers:pinGitHubActionDigests'],
+  // Ruby (bundler), NuGet, npm and GitHub Actions.
+  enabledManagers: ['bundler', 'nuget', 'npm', 'github-actions'],
   prConcurrentLimit: 5,
   labels: ['dependencies'],
   semanticCommits: 'disabled',
