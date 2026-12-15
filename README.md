@@ -1,11 +1,16 @@
 # renovate-config-action
 
-Composite action that drops the shared `config.js` on the runner and outputs its path (`config-file`), so workflows need no checkout.
+Composite action that runs [Renovate](https://github.com/renovatebot/github-action) with the shared `config.js` bundled in this repo. Pinning the action tag pins both the Renovate action version and the config.
 
 ```yaml
-- id: cfg
-  uses: gedCop/renovate-config-action@v1
-- uses: renovatebot/github-action@v48.0.3
+- uses: gedCop/renovate-config-action@v2
   with:
-    configurationFile: ${{ steps.cfg.outputs.config-file }}
+    token: ${{ steps.app-token.outputs.token }}
+    repository: gedCop/my_repo
+    dry-run: 'false'   # optional
+    log-level: info    # optional
 ```
+
+Inputs: `token` (required), `repository` (required), `dry-run`, `log-level`.
+
+Versions: `v2` bundles the Renovate action and runs it (current). `v1` only placed `config.js` on the runner.
