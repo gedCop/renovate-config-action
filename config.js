@@ -8,6 +8,10 @@ module.exports = {
   onboarding: false,
   requireConfig: 'optional',
   extends: ['config:recommended', 'helpers:pinGitHubActionDigests'],
+  // Only propose releases that have been published for at least 5 days.
+  minimumReleaseAge: '5 days',
+  // Do not create branches/PRs until the age check passes.
+  internalChecksFilter: 'strict',
   packageRules: [
     {
       // One PR for all minor/patch/pin/digest updates.
@@ -24,6 +28,8 @@ module.exports = {
   vulnerabilityAlerts: {
     groupName: 'security updates',
     addLabels: ['security'],
+    // Security fixes are not delayed by the release-age wait.
+    minimumReleaseAge: null,
   },
   // Ruby (bundler), NuGet, npm and GitHub Actions.
   enabledManagers: ['bundler', 'nuget', 'npm', 'github-actions'],
